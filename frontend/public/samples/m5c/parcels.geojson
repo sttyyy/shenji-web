@@ -1,0 +1,7 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type":"Feature","id":"P-1","properties":{"layer":"审计地块"},"geometry":{"type":"Polygon","coordinates":[[[500000,3500000],[500020,3500000],[500020,3500010],[500000,3500010],[500000,3500000]]]}},
+    {"type":"Feature","id":"P-invalid","properties":{"layer":"审计地块"},"geometry":{"type":"Polygon","coordinates":[[[500040,3500000],[500050,3500010],[500040,3500010],[500050,3500000],[500040,3500000]]]}}
+  ]
+}

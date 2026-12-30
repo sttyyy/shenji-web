@@ -1,0 +1,278 @@
+{
+  "name": "虚构流水对账",
+  "description": "银行流水与记账凭证对账。两个 Excel 文件输入（bank_file、voucher_file），日期窗口默认 2 天（含第 2 天）。依次执行：①字段校验（校验业务编号/金额/日期列，缺列即停止并报文件与列名）→ ②候选匹配（同业务编号且日期差≤窗口）→ ③异常分支归集（单笔同额=已匹配；一对二=已匹配；重复同额候选、单条金额不符=待人工复核；无候选/未参与=未匹配）→ ④结果导出（生成含“已匹配/待人工复核/未匹配”三工作表的 Excel，保留编号、源工作表、原始行号、双边金额、差额与判断原因）。",
+  "data": {
+    "schema_version": 1,
+    "nodes": [
+      {
+        "id": "input",
+        "type": "genericNode",
+        "position": {
+          "x": 128.75083154458292,
+          "y": 375.98719152068225
+        },
+        "data": {
+          "node_type": "workflow_input",
+          "display_name": null,
+          "params": {
+            "parameters": "[{\"name\": \"bank_file\", \"type\": \"file\", \"required\": true, \"description\": \"银行流水 Excel 文件\"}, {\"name\": \"voucher_file\", \"type\": \"file\", \"required\": true, \"description\": \"记账凭证 Excel 文件\"}, {\"name\": \"date_window\", \"type\": \"number\", \"required\": false, \"default\": 2, \"description\": \"日期窗口（自然日），默认 2 天，含第 2 天\"}]"
+          },
+          "note": null,
+          "frozen": false,
+          "last_outputs": null
+        }
+      },
+      {
+        "id": "aggregate",
+        "type": "genericNode",
+        "position": {
+          "x": 420,
+          "y": 80
+        },
+        "data": {
+          "node_type": "variable_aggregator",
+          "display_name": null,
+          "params": {
+            "variables": "[\"bank_file\", \"voucher_file\", \"date_window\"]"
+          },
+          "note": null,
+          "frozen": false,
+          "last_outputs": null
+        }
+      },
+      {
+        "id": "validate",
+        "type": "genericNode",
+        "position": {
+          "x": 760,
+          "y": 80
+        },
+        "data": {
+          "node_type": "python_script",
+          "display_name": null,
+          "params": {
+            "code": "import pandas as pd, datetime as _dt\ndef _rd(p):\n    x=pd.ExcelFile(p); s=x.sheet_names[0]; return s, pd.read_excel(p,sheet_name=s,dtype=object)\ndef _di(v):\n    if pd.isna(v): return None\n    if hasattr(v,'date') and not isinstance(v,str):\n        try: return v.date().isoformat()\n        except: pass\n    t=str(v).strip()\n    for f in ('%Y-%m-%d','%Y/%m/%d','%Y.%m.%d','%Y-%m-%d %H:%M:%S'):\n        try: return _dt.datetime.strptime(t,f).date().isoformat()\n        except: pass\n    try: return pd.to_datetime(v).date().isoformat()\n    except: return None\ndef _am(v):\n    if pd.isna(v): return None\n    if isinstance(v,str): v=v.replace(',','').replace(' ','')\n    try: return round(float(v),2)\n    except: return None\nd=input if isinstance(input,dict) else {}\nbf=d.get('bank_file'); vf=d.get('voucher_file')\ntry: dw=int(d.get('date_window',2) or 2)\nexcept: dw=2\nres={'ok':False,'message':'','date_window':dw,'bank':None,'voucher':None,'bank_columns':[]}\ndef _load(p,req,idc,dc,isb):\n    s,df=_rd(p); df.columns=[str(c).strip() for c in df.columns]\n    cols=list(df.columns); miss=[c for c in req if c not in cols]\n    if miss: return None,s,cols,miss\n    recs=[]\n    for i,r in df.iterrows():\n        recs.append({'id':str(r[idc]).strip(),'date':_di(r[dc]),'amount':_am(r['金额']),\n                     'biz':str(r['业务编号']).strip(),\n                     'partner':str(r.get('交易对手' if isb else '往来单位','')).strip(),\n                     'summary':str(r.get('摘要','')).strip(),'sheet':s,'row':i+2})\n    return recs,s,cols,[]\nb,bs,bc,bm=_load(bf,['流水编号','交易日期','业务编号','金额'],'流水编号','交易日期',True)\nif bm:\n    res['message']='01-银行流水 缺少必填列：'+','.join(bm)\nelse:\n    v,vs,vc,vm=_load(vf,['凭证编号','凭证日期','业务编号','金额'],'凭证编号','凭证日期',False)\n    if vm:\n        res['message']='02-记账凭证 缺少必填列：'+','.join(vm)\n    else:\n        res['ok']=True; res['message']='字段校验通过'\n        res['bank']={'sheet':bs,'records':b}; res['voucher']={'sheet':vs,'records':v}\nres['bank_columns']=bc\nprint(res['message'])\nresult=res\n"
+          },
+          "note": null,
+          "frozen": false,
+          "last_outputs": null
+        }
+      },
+      {
+        "id": "candidates",
+        "type": "genericNode",
+        "position": {
+          "x": 1100,
+          "y": 80
+        },
+        "data": {
+          "node_type": "python_script",
+          "display_name": null,
+          "params": {
+            "code": "import datetime as _dt\nfrom collections import defaultdict\nd=input if isinstance(input,dict) else {}\nres=dict(d)\nif not d.get('ok'):\n    res['stage']='skipped'; print('字段校验未通过，跳过候选匹配')\nelse:\n    dw=int(d.get('date_window',2) or 2)\n    br=d['bank']['records']; vr=d['voucher']['records']\n    vb=defaultdict(list)\n    for vi,v in enumerate(vr): vb[v['biz']].append(vi)\n    cands=[]\n    for bi,x in enumerate(br):\n        lst=[]\n        if x['date']:\n            xd=_dt.date.fromisoformat(x['date'])\n            for vi in vb.get(x['biz'],[]):\n                v=vr[vi]\n                if v['date']:\n                    dd=abs((_dt.date.fromisoformat(v['date'])-xd).days)\n                    if dd<=dw: lst.append({'vi':vi,'dd':dd})\n        cands.append({'bi':bi,'cands':lst})\n    res['candidates']=cands; res['stage']='candidates_done'\n    print('候选匹配完成：%d 笔流水 / %d 笔凭证'%(len(br),len(vr)))\nresult=res\n"
+          },
+          "note": null,
+          "frozen": false,
+          "last_outputs": null
+        }
+      },
+      {
+        "id": "branch",
+        "type": "genericNode",
+        "position": {
+          "x": 1440,
+          "y": 80
+        },
+        "data": {
+          "node_type": "python_script",
+          "display_name": null,
+          "params": {
+            "code": "import datetime as _dt\nfrom itertools import combinations\nd=input if isinstance(input,dict) else {}\nres=dict(d)\nCOLS=['流水编号','凭证编号','流水源工作表','流水原始行号','流水日期','交易对手(流水)','流水金额','凭证源工作表','凭证原始行号','凭证日期','往来单位(凭证)','凭证金额','差额(流水-凭证)','日期差(天)','判断原因']\ndef _date(s): return _dt.date.fromisoformat(s) if s else None\nif not d.get('ok'):\n    res['stage']='skipped'; print('上游未通过，跳过异常分支')\nelse:\n    br=d['bank']['records']; vr=d['voucher']['records']\n    cm={c['bi']:c['cands'] for c in d.get('candidates',[])}\n    matched=[];review=[];unmatched=[];consumed=set()\n    def eq(a,b): return a is not None and b is not None and round(a,2)==round(b,2)\n    def brow(b):\n        r={k:'' for k in COLS}\n        r.update({'流水编号':b['id'],'流水源工作表':b['sheet'],'流水原始行号':b['row'],'流水日期':b['date'],'交易对手(流水)':b['partner'],'流水金额':b['amount']})\n        return r\n    def pv(r,v):\n        r.update({'凭证编号':v['id'],'凭证源工作表':v['sheet'],'凭证原始行号':v['row'],'凭证日期':v['date'],'往来单位(凭证)':v['partner'],'凭证金额':v['amount']})\n    for bi,b in enumerate(br):\n        cds=[]\n        for c in cm.get(bi,[]):\n            v=vr[c['vi']]\n            if v['id'] in consumed: continue\n            vv=dict(v); vv['dd']=c['dd']; cds.append(vv)\n        if not b['date']:\n            r=brow(b); r['判断原因']='流水日期无法解析'; unmatched.append(r); continue\n        if not cds:\n            r=brow(b)\n            out=[v for v in vr if v['biz']==b['biz'] and v['date']]\n            if out:\n                r['判断原因']='无2天窗口内候选（同编号凭证超窗：'+'；'.join('%s差%d天'%(v['id'],abs((_date(v['date'])-_date(b['date'])).days)) for v in out)+'）'\n            else:\n                r['判断原因']='无窗口内候选（同业务编号无凭证）'\n            unmatched.append(r); continue\n        same=[v for v in cds if eq(v['amount'],b['amount'])]\n        if len(same)==1:\n            v=same[0]; r=brow(b); pv(r,v); r['差额(流水-凭证)']=round(b['amount']-v['amount'],2); r['日期差(天)']=v['dd']; r['判断原因']='同业务编号且日期在2天窗口内，单笔金额一致'; matched.append(r); consumed.add(v['id'])\n        elif len(same)>=2:\n            for v in same:\n                r=brow(b); pv(r,v); r['差额(流水-凭证)']=round(b['amount']-v['amount'],2); r['日期差(天)']=v['dd']; r['判断原因']='同业务编号且日期在2天窗口内，存在多条同金额候选（共%d条），需人工确认仅一笔入账'%len(same); review.append(r); consumed.add(v['id'])\n        else:\n            pairs=[(a,c) for a,c in combinations(cds,2) if round((a['amount'] or 0)+(c['amount'] or 0),2)==round(b['amount'],2)]\n            if len(pairs)==1:\n                c1,c2=pairs[0]\n                for v in (c1,c2):\n                    r=brow(b); pv(r,v); r['差额(流水-凭证)']=round(b['amount']-v['amount'],2); r['日期差(天)']=v['dd']; r['判断原因']='同业务编号且日期在2天窗口内，无单笔同额；%s(%s)+%s(%s)=流水金额，一对二已匹配'%(c1['id'],c1['amount'],c2['id'],c2['amount']); matched.append(r); consumed.add(v['id'])\n            elif len(pairs)>=2:\n                inv=set()\n                for a,c in pairs: inv.add(a['id']); inv.add(c['id'])\n                for v in cds:\n                    if v['id'] in inv:\n                        r=brow(b); pv(r,v); r['差额(流水-凭证)']=round(b['amount']-v['amount'],2); r['日期差(天)']=v['dd']; r['判断原因']='同业务编号且日期在2天窗口内，存在多组两笔之和等于流水金额，需人工复核'; review.append(r); consumed.add(v['id'])\n            elif len(cds)==1:\n                v=cds[0]; r=brow(b); pv(r,v); r['差额(流水-凭证)']=round(b['amount']-v['amount'],2); r['日期差(天)']=v['dd']; r['判断原因']='同业务编号且日期在2天窗口内，仅一条候选但金额不一致，差额=流水-凭证'; review.append(r); consumed.add(v['id'])\n            else:\n                for v in cds:\n                    r=brow(b); pv(r,v); r['差额(流水-凭证)']=round(b['amount']-v['amount'],2); r['日期差(天)']=v['dd']; r['判断原因']='同业务编号且日期在2天窗口内，多条候选金额均不符且不构成一对二，需人工复核'; review.append(r); consumed.add(v['id'])\n    for v in vr:\n        if v['id'] in consumed: continue\n        r={k:'' for k in COLS}; pv(r,v)\n        sb=[b for b in br if b['biz']==v['biz']]\n        ds=[]\n        if sb and v['date']:\n            ds=['%s差%d天'%(b['id'],abs((_date(v['date'])-_date(b['date'])).days)) for b in sb if b['date']]\n        if ds:\n            r['判断原因']='未进入匹配或复核（同编号流水超窗：'+'；'.join(ds)+'）'\n        else:\n            r['判断原因']='未进入匹配或复核（无对应业务编号的流水）'\n        unmatched.append(r)\n    def cnt(rows,k): return len(set(str(x[k]) for x in rows if str(x[k]).strip()))\n    res['matched']=matched; res['review']=review; res['unmatched']=unmatched\n    res['summary']={'bank_matched':cnt(matched,'流水编号'),'bank_review':cnt(review,'流水编号'),'bank_unmatched':cnt(unmatched,'流水编号'),'vch_matched':cnt(matched,'凭证编号'),'vch_review':cnt(review,'凭证编号'),'vch_unmatched':cnt(unmatched,'凭证编号'),'matched_rows':len(matched),'review_rows':len(review),'unmatched_rows':len(unmatched)}\n    res['stage']='branch_done'\n    print('异常分支归集完成：已匹配%d行/待复核%d行/未匹配%d行'%(len(matched),len(review),len(unmatched)))\nresult=res\n"
+          },
+          "note": null,
+          "frozen": false,
+          "last_outputs": null
+        }
+      },
+      {
+        "id": "export",
+        "type": "genericNode",
+        "position": {
+          "x": 1780,
+          "y": 80
+        },
+        "data": {
+          "node_type": "python_script",
+          "display_name": null,
+          "params": {
+            "code": "import os\nd=input if isinstance(input,dict) else {}\nif not d.get('ok'):\n    out={'ok':False,'message':d.get('message','字段校验未通过，未导出')}; print(out['message'])\nelse:\n    import pandas as pd\n    from openpyxl import load_workbook\n    from openpyxl.styles import Font,PatternFill,Alignment,Border,Side\n    COLS=['流水编号','凭证编号','流水源工作表','流水原始行号','流水日期','交易对手(流水)','流水金额','凭证源工作表','凭证原始行号','凭证日期','往来单位(凭证)','凭证金额','差额(流水-凭证)','日期差(天)','判断原因']\n    md=d.get('matched') or []; rv=d.get('review') or []; um=d.get('unmatched') or []\n    outdir=os.environ.get('WORKFLOW_OUTPUT_DIR') or os.getcwd()\n    try: os.makedirs(outdir,exist_ok=True)\n    except: pass\n    path=os.path.join(outdir,'虚构流水对账_运行结果.xlsx')\n    with pd.ExcelWriter(path,engine='openpyxl') as w:\n        pd.DataFrame(md,columns=COLS).to_excel(w,sheet_name='已匹配',index=False)\n        pd.DataFrame(rv,columns=COLS).to_excel(w,sheet_name='待人工复核',index=False)\n        pd.DataFrame(um,columns=COLS).to_excel(w,sheet_name='未匹配',index=False)\n    wb=load_workbook(path); hf=PatternFill('solid',fgColor='1F4E78'); hfont=Font(color='FFFFFF',bold=True); th=Side(style='thin',color='BFBFBF'); bd=Border(left=th,right=th,top=th,bottom=th)\n    widths={'流水编号':10,'凭证编号':10,'流水源工作表':14,'流水原始行号':12,'流水日期':12,'交易对手(流水)':26,'流水金额':12,'凭证源工作表':14,'凭证原始行号':12,'凭证日期':12,'往来单位(凭证)':26,'凭证金额':12,'差额(流水-凭证)':14,'日期差(天)':10,'判断原因':52}\n    from openpyxl.utils import get_column_letter\n    for ws in wb.worksheets:\n        ws.freeze_panes='A2'\n        for i,cell in enumerate(ws[1],1):\n            cell.fill=hf; cell.font=hfont; cell.alignment=Alignment(horizontal='center',vertical='center',wrap_text=True); cell.border=bd\n            ws.column_dimensions[get_column_letter(i)].width=widths.get(cell.value,14)\n        for row in ws.iter_rows(min_row=2):\n            for cell in row:\n                cell.border=bd\n                col=ws.cell(row=1,column=cell.column).value\n                if col in ('流水金额','凭证金额','差额(流水-凭证)') and cell.value not in ('',None): cell.number_format='#,##0.00'\n        ws.auto_filter.ref=ws.dimensions\n    wb.save(path)\n    out={'ok':True,'message':'导出完成','path':os.path.abspath(path),'summary':d.get('summary',{})}\n    print('已导出：'+os.path.abspath(path))\nresult=out\n"
+          },
+          "note": null,
+          "frozen": false,
+          "last_outputs": null
+        }
+      },
+      {
+        "id": "output",
+        "type": "genericNode",
+        "position": {
+          "x": 2120,
+          "y": 80
+        },
+        "data": {
+          "node_type": "workflow_output",
+          "display_name": null,
+          "params": {
+            "name": "result"
+          },
+          "note": null,
+          "frozen": false,
+          "last_outputs": null
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "input",
+        "target": "aggregate",
+        "source_handle": {
+          "name": "bank_file",
+          "types": [
+            "file"
+          ]
+        },
+        "target_handle": {
+          "name": "bank_file",
+          "types": [
+            "any"
+          ]
+        }
+      },
+      {
+        "id": "e2",
+        "source": "input",
+        "target": "aggregate",
+        "source_handle": {
+          "name": "voucher_file",
+          "types": [
+            "file"
+          ]
+        },
+        "target_handle": {
+          "name": "voucher_file",
+          "types": [
+            "any"
+          ]
+        }
+      },
+      {
+        "id": "e3",
+        "source": "input",
+        "target": "aggregate",
+        "source_handle": {
+          "name": "date_window",
+          "types": [
+            "number"
+          ]
+        },
+        "target_handle": {
+          "name": "date_window",
+          "types": [
+            "any"
+          ]
+        }
+      },
+      {
+        "id": "e4",
+        "source": "aggregate",
+        "target": "validate",
+        "source_handle": {
+          "name": "dict",
+          "types": [
+            "dict"
+          ]
+        },
+        "target_handle": {
+          "name": "input",
+          "types": [
+            "any"
+          ]
+        }
+      },
+      {
+        "id": "e5",
+        "source": "validate",
+        "target": "candidates",
+        "source_handle": {
+          "name": "result",
+          "types": [
+            "any"
+          ]
+        },
+        "target_handle": {
+          "name": "input",
+          "types": [
+            "any"
+          ]
+        }
+      },
+      {
+        "id": "e6",
+        "source": "candidates",
+        "target": "branch",
+        "source_handle": {
+          "name": "result",
+          "types": [
+            "any"
+          ]
+        },
+        "target_handle": {
+          "name": "input",
+          "types": [
+            "any"
+          ]
+        }
+      },
+      {
+        "id": "e7",
+        "source": "branch",
+        "target": "export",
+        "source_handle": {
+          "name": "result",
+          "types": [
+            "any"
+          ]
+        },
+        "target_handle": {
+          "name": "input",
+          "types": [
+            "any"
+          ]
+        }
+      },
+      {
+        "id": "e8",
+        "source": "export",
+        "target": "output",
+        "source_handle": {
+          "name": "result",
+          "types": [
+            "any"
+          ]
+        },
+        "target_handle": {
+          "name": "value",
+          "types": [
+            "any"
+          ]
+        }
+      }
+    ],
+    "viewport": {
+      "x": -131.49428679921857,
+      "y": 319.81779955031027,
+      "zoom": 0.21763764082403095
+    }
+  }
+}

@@ -1,0 +1,16 @@
+services:
+  milvus:
+    image: milvusdb/milvus:v2.6.27
+    command: ["milvus","run","standalone"]
+    ports: ["127.0.0.1:19539:19530"]
+    environment:
+      DEPLOY_MODE: STANDALONE
+      ETCD_USE_EMBED: "true"
+      ETCD_CONFIG_PATH: /milvus/configs/audit.yaml
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      COMMON_STORAGETYPE: local
+    volumes:
+      - ./audit-etcd.yaml:/milvus/configs/audit.yaml:ro
+      - audit-data:/var/lib/milvus
+volumes:
+  audit-data:

@@ -1,0 +1,33 @@
+# Build outputs
+/target/
+/frontend/dist/
+/frontend/node_modules/
+
+# Local runtime data (SQLite, workspace files, model vault key)
+/.runtime/
+/.shenji-data/
+/.env
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE and OS files
+/.idea/
+/.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local overrides, databases and credentials
+.env.*
+!.env.example
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+*.p12
+*.pfx
+__pycache__/
+*.py[cod]

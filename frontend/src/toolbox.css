@@ -1,0 +1,29 @@
+.toolbox-filters { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; }
+.toolbox-search { display: flex; align-items: center; gap: 6px; color: var(--muted); position: relative; }
+.toolbox-search svg { position: absolute; left: 10px; pointer-events: none; }
+.toolbox-search input { padding-left: 33px; }
+.toolbox-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.toolbox-tile { display: grid; gap: 11px; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start;
+  min-height: 108px; padding: 14px; text-align: left; color: var(--ink); }
+.toolbox-tile:hover { border-color: var(--focus); background: var(--settings-selection); }
+.toolbox-tile > svg { margin-top: 5px; color: var(--muted); }
+.toolbox-tile-text { display: grid; gap: 6px; }
+.toolbox-tile-text strong { line-height: 1.4; }
+.toolbox-tile-text small { line-height: 1.55; color: var(--muted); }
+.toolbox-back { justify-self: start; width: fit-content; padding-inline: 0; }
+.toolbox-form { display: grid; gap: 13px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.toolbox-form > :only-child { grid-column: 1 / -1; }
+.toolbox-drop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 13px; border-radius: 9px;
+  border: 1px dashed var(--focus); background: var(--settings-fill); color: var(--muted); }
+.toolbox-drop.dragging { background: var(--settings-selection); }
+.toolbox-files { display: grid; gap: 4px; margin: 0; padding-left: 22px; }
+.toolbox-files li { overflow-wrap: anywhere; }
+.toolbox-files li > button { margin-left: 8px; }
+.toolbox-run { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--paper);
+  color: var(--ink); padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.toolbox-run > span:last-child { display: inline-flex; align-items: center; gap: 5px; }
+.toolbox-mapping { border: 1px solid var(--line); padding: 9px 11px; border-radius: 8px; }
+.toolbox-mapping[open] > summary { margin-bottom: 9px; }
+.toolbox-mapping pre { white-space: pre-wrap; }
+@media (max-width: 1000px) { .toolbox-grid, .toolbox-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 740px) { .toolbox-grid, .toolbox-form { grid-template-columns: minmax(0,1fr); } }

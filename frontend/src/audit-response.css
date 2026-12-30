@@ -1,0 +1,49 @@
+.run-page .message-row > .run-assistant-reply { max-width: 100%; padding: clamp(12px, 2vw, 22px); }
+.audit-response, .audit-markdown, .audit-code { min-width: 0; }
+.audit-response-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 8px 0 12px; }
+.audit-markdown { font-size: 15px; line-height: 1.72; overflow-wrap: anywhere; }
+.audit-markdown > :first-child { margin-top: 0; }
+.audit-markdown :is(h1,h2,h3,h4) { margin: 1.05em 0 .35em; line-height: 1.4; font-weight: 725; color: var(--ink); }
+.audit-markdown h1 { font-size: 1.43em; }
+.audit-markdown h2 { font-size: 1.25em; }
+.audit-markdown h3 { font-size: 1.12em; }
+.run-page .audit-markdown p { white-space: pre-line; margin: .55em 0; font-size: inherit; line-height: inherit; }
+.run-page .audit-markdown strong { display: inline; font: inherit; font-weight: 725; margin: 0; }
+.audit-markdown :is(ul,ol) { padding-inline-start: 1.55em; margin: .55em 0; }
+.audit-markdown li + li { margin-top: .25em; }
+.audit-markdown blockquote { margin: .8em 0; padding: .15em .8em; border-left: 3px solid var(--focus); background: var(--surface); }
+.audit-markdown hr { border: 0; border-top: 1px solid var(--line); margin: 1.25em 0; }
+.audit-markdown :not(pre) > code { padding: .12em .35em; border-radius: 5px; background: var(--surface); }
+.audit-markdown a { text-decoration: underline; text-underline-offset: 2px; }
+.audit-markdown .table-scroll { overflow: auto; margin: .8em 0; border: 1px solid var(--line); border-radius: 9px; }
+.audit-markdown table { width: 100%; min-width: 360px; border-collapse: collapse; font-size: .92em; }
+.audit-markdown :is(th,td) { padding: 8px 10px; text-align: start; border-bottom: 1px solid var(--line); }
+.audit-markdown th { background: var(--surface); }
+.audit-markdown tr:last-child td { border-bottom: 0; }
+.audit-markdown .contains-task-list { padding-inline-start: 0; list-style: none; }
+.audit-markdown .task-list-item { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.task-list-item input { margin-inline-end: 7px; accent-color: var(--blue); }
+.audit-html, .sandbox-result { margin: 10px 0; padding: 12px; border: 1px solid var(--line); border-radius: 9px; overflow: auto; }
+.audit-html details { margin-top: 10px; color: var(--muted); }
+.audit-code { margin: .45rem 0; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.audit-code-bar { display: flex; align-items: center; padding: 3px 8px 3px 12px; gap: 7px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.audit-code pre { margin: 0; padding: 12px; max-height: 420px; overflow: auto; font: 13px/1.65 Consolas, monospace; color: var(--ink); }
+.audit-json-string { color: #236a55; }
+.audit-json-value { color: #7c447e; }
+[data-theme="dark"] .audit-json-string { color: #8be2bd; }
+[data-theme="dark"] .audit-json-value { color: #e6a9eb; }
+.audit-trace { margin: .65rem 0 .95rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.audit-trace-trigger { display: flex; width: 100%; min-height: 42px; gap: 8px; align-items: center; padding: 8px 11px; border: 0; background: transparent; color: var(--ink); text-align: start; font-weight: 650; }
+.audit-trace-trigger[data-state=open] .audit-trace-chevron { transform: rotate(180deg); }
+.audit-trace-content { padding: 0 12px 10px; }
+.audit-trace-path { margin: 0; padding: 3px 0 3px 14px; list-style: none; border-left: 1px solid var(--line); }
+.audit-trace-path > li { position: relative; display: grid; gap: 3px; padding: 6px 0 7px; color: var(--ink); }
+.audit-trace-path > li::before { content: ''; position: absolute; left: -18px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: var(--focus); }
+.audit-trace-path small { color: var(--muted); overflow-wrap: anywhere; }
+.audit-trace-summary { margin: 6px 0 0; border-top: 1px solid var(--line); }
+.audit-clarification { margin: .6rem 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.audit-clarification > span { display: flex; align-items: center; gap: 6px; font-weight: 650; }
+.audit-clarification ul { margin: 6px 0 2px; padding-inline-start: 23px; }
+.audit-stream-cursor { display: inline-block; width: 7px; height: 1em; background: var(--blue); animation: audit-pulse 1s ease-in-out infinite alternate; }
+@keyframes audit-pulse { to { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .audit-stream-cursor { animation: none; } }

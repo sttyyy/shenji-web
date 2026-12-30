@@ -1,0 +1,28 @@
+.project-database .database-upload { margin-left: auto; }
+.database-grid { display: grid; grid-template-columns: 225px minmax(0, 1fr); min-height: 470px; }
+.database-tables, .database-content { min-width: 0; padding: 15px; }
+.database-tables { border-right: 1px solid var(--line); background: #f7faff; border-radius: 12px 0 0 12px; }
+.database-tables label, .database-content label { display: grid; gap: 7px; font-size: 13px; font-weight: 650; }
+.database-tables select { width: 100%; }
+.database-tables h2, .database-content h2 { margin: 12px 0 8px; font-size: 15px; }
+.database-table { display: flex; gap: 7px; width: 100%; align-items: center; text-align: left; overflow-wrap: anywhere; min-height: 36px; background: transparent; border: 0; color: var(--ink); border-radius: 6px; padding: 6px; cursor: pointer; }
+.database-table.active, .database-table:hover { background: #e7efff; color: var(--blue-dark); }
+.database-table svg { flex: none; }
+.database-tables ul { list-style: none; padding: 0; margin: 0; }
+.database-tables li { display: grid; gap: 3px; border-bottom: 1px solid var(--line); padding: 7px; overflow-wrap: anywhere; }
+.database-tables li small { color: var(--muted); }
+.database-content form { display: grid; gap: 9px; }
+.database-content form button { justify-self: start; }
+.database-content textarea { font-family: Consolas, monospace; resize: vertical; }
+.database-content section { margin-top: 17px; border-top: 1px solid var(--line); }
+.database-content p { font-size: 13px; margin: 9px 0; }
+.database-result { max-height: 390px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+.database-result table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.database-result th, .database-result td { padding: 8px; text-align: left; border-bottom: 1px solid var(--line); white-space: pre-wrap; max-width: 380px; overflow-wrap: anywhere; }
+.database-result th { background: #edf4ff; position: sticky; top: 0; }
+@media (max-width: 650px) {
+  .database-grid { display: flex; flex-direction: column; }
+  .database-tables { border: 0; border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0; }
+  .project-database .page-heading { flex-wrap: wrap; }
+  .project-database .database-upload { margin-left: 0; }
+}

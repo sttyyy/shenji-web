@@ -1,0 +1,7 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type":"Feature","id":"R-overlap","properties":{"layer":"比对范围"},"geometry":{"type":"Polygon","coordinates":[[[500010,3500000],[500030,3500000],[500030,3500005],[500010,3500005],[500010,3500000]]]}},
+    {"type":"Feature","id":"R-touch","properties":{"layer":"比对范围"},"geometry":{"type":"Polygon","coordinates":[[[499990,3500000],[500000,3500000],[500000,3500010],[499990,3500010],[499990,3500000]]]}}
+  ]
+}

@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: shenji-web
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+  mvc:
+    async:
+      request-timeout: 320s
+server:
+  address: 127.0.0.1
+  port: ${PORT:8080}
+shenji:
+  home: ${SHENJI_HOME:./.shenji-data}
+  worker:
+    dispatch-delay-ms: 250

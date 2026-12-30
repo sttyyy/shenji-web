@@ -1,0 +1,852 @@
+{
+  "originalRelease": "0.9.8-Beta",
+  "claimedToolCount": 255,
+  "claimVerified": false,
+  "verifiedRegistryCount": 37,
+  "templateEntries": 28,
+  "bundledGisCount": 21,
+  "bundledSuperDocCount": 23,
+  "note": "255 的规模口径待核实。原版注册表、重叠模板、随包可选服务和 Java 可调用能力分列，外部 MCP 与工作流工具动态注册。",
+  "tools": [
+    {
+      "id": "original.agent:present_files",
+      "name": "present_files",
+      "category": "builtin",
+      "description": "向用户展示输出文件",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.tools.builtins:present_file_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:65",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.agent:ask_clarification",
+      "name": "ask_clarification",
+      "category": "builtin",
+      "description": "向用户询问澄清信息",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.tools.builtins:ask_clarification_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:72",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.agent:view_image",
+      "name": "view_image",
+      "category": "builtin",
+      "description": "读取图片并转为base64（仅视觉模型可用）",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.tools.builtins:view_image_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:79",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.agent:task",
+      "name": "task",
+      "category": "builtin",
+      "description": "委托任务给后台子代理执行",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.tools.builtins:task_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:86",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.agent:write_todos",
+      "name": "write_todos",
+      "category": "builtin",
+      "description": "管理复杂任务的结构化任务列表（计划模式）",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:93",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.agent:doc_to_markdown",
+      "name": "doc_to_markdown",
+      "category": "file:convert",
+      "description": "将 docx/pdf/pptx/xlsx/doc/wps 等文档转换为 Markdown",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.tools.builtins.doc_to_markdown_tool:doc_to_markdown_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:100",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:markdown_to_html",
+      "name": "markdown_to_html",
+      "category": "file:convert",
+      "description": "将 Markdown 报告转换为 HTML（支持 ECharts/Mermaid 图表）",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.tools.builtins.markdown_to_html_tool:markdown_to_html_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:107",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:anydoc",
+      "name": "anydoc",
+      "category": "file:convert",
+      "description": "文档转 Markdown（anydoc 引擎，14 种格式，可与 doc_to_markdown 对比）",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.anydoc.tools:anydoc_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:114",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.agent:analyze_dxf",
+      "name": "analyze_dxf",
+      "category": "cad",
+      "description": "解析 DXF 图纸并返回结构化摘要（单位/图层/块/文字/标注，纯本地计算）",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.dxf_audit.tools:analyze_dxf",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:121",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:compute_dxf_quantities",
+      "name": "compute_dxf_quantities",
+      "category": "cad",
+      "description": "按图层/类型/块分组计算 DXF 确定性工程量（长度/面积/数量）",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.dxf_audit.tools:compute_dxf_quantities",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:128",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:search_dxf_texts",
+      "name": "search_dxf_texts",
+      "category": "cad",
+      "description": "按关键词/图层检索 DXF 图纸文字（标注/说明/标题栏）",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.dxf_audit.tools:search_dxf_texts",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:135",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:extract_dxf_tables",
+      "name": "extract_dxf_tables",
+      "category": "cad",
+      "description": "从图纸散落文字重建结构化表格（门窗表/做法表/构件表等）",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.dxf_audit.tools:extract_dxf_tables",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:142",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:check_dxf_drawing",
+      "name": "check_dxf_drawing",
+      "category": "cad",
+      "description": "DXF 图面体检：重复/游离/隐藏实体、单位、标注改写等确定性检查",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.dxf_audit.tools:check_dxf_drawing",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:149",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:generate_chart",
+      "name": "generate_chart",
+      "category": "chart",
+      "description": "生成 ECharts 交互图表（输出图表代码块与配置文件）",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.tools.builtins.chart_tool:generate_chart",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:156",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:web_search",
+      "name": "web_search",
+      "category": "web",
+      "description": "网络搜索",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.ddg_search.tools:web_search_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:163",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:web_fetch",
+      "name": "web_fetch",
+      "category": "web",
+      "description": "抓取网页内容",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.jina_ai.tools:web_fetch_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:170",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:image_search",
+      "name": "image_search",
+      "category": "web",
+      "description": "图片搜索",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.image_search.tools:image_search_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:177",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:list_connections",
+      "name": "list_connections",
+      "category": "database",
+      "description": "列出已保存的数据库连接",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.database.tools:list_connections_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:185",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:list_tables",
+      "name": "list_tables",
+      "category": "database",
+      "description": "列出数据库中的表",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.database.tools:list_tables_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:192",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:describe_table",
+      "name": "describe_table",
+      "category": "database",
+      "description": "查看表结构",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.database.tools:describe_table_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:199",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:execute_sql",
+      "name": "execute_sql",
+      "category": "database",
+      "description": "执行 SQL 查询",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.database.tools:execute_sql_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:206",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:ls",
+      "name": "ls",
+      "category": "file:read",
+      "description": "列出目录内容",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.sandbox.tools:ls_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:213",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:read_file",
+      "name": "read_file",
+      "category": "file:read",
+      "description": "读取文件内容",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.sandbox.tools:read_file_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:220",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:glob",
+      "name": "glob",
+      "category": "file:read",
+      "description": "按模式查找文件",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.sandbox.tools:glob_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:227",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:grep",
+      "name": "grep",
+      "category": "file:read",
+      "description": "在文件中搜索文本",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.sandbox.tools:grep_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:234",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:ocr",
+      "name": "ocr",
+      "category": "file:read",
+      "description": "OCR 文字识别",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.ocr.tools:ocr_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:241",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:write_file",
+      "name": "write_file",
+      "category": "file:write",
+      "description": "写入/创建文件",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.sandbox.tools:write_file_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:248",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:str_replace",
+      "name": "str_replace",
+      "category": "file:write",
+      "description": "字符串替换编辑文件",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.sandbox.tools:str_replace_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:255",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:bash",
+      "name": "bash",
+      "category": "bash",
+      "description": "执行 Shell 命令",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.sandbox.tools:bash_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:262",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:knowledge_search",
+      "name": "knowledge_search",
+      "category": "knowledge",
+      "description": "统一检索本地与省厅远程知识库（含鲁智审，金审认证解锁）",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.knowledge.tools:knowledge_search_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:269",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:knowledge_skill_list",
+      "name": "knowledge_skill_list",
+      "category": "knowledge",
+      "description": "列出知识技能包及技能",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.skills.knowledge_pack.tools:knowledge_skill_list_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:276",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.agent:knowledge_skill_search",
+      "name": "knowledge_skill_search",
+      "category": "knowledge",
+      "description": "在知识技能包中检索技能",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.skills.knowledge_pack.tools:knowledge_skill_search_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:283",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.agent:knowledge_skill_load",
+      "name": "knowledge_skill_load",
+      "category": "knowledge",
+      "description": "读取知识技能包中的技能内容",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.skills.knowledge_pack.tools:knowledge_skill_load_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:290",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.agent:knowledge_list",
+      "name": "knowledge_list",
+      "category": "knowledge",
+      "description": "列出可用知识库（本地文档统计 + 已选鲁智审远程知识库）",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.knowledge.tools:knowledge_list_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:297",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:wiki_compile",
+      "name": "wiki_compile",
+      "category": "knowledge",
+      "description": "编译 Wiki 知识库",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.knowledge.wiki_tools:wiki_compile_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:304",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:wiki_lint",
+      "name": "wiki_lint",
+      "category": "knowledge",
+      "description": "Wiki 健康检查",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.knowledge.wiki_tools:wiki_lint_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:309",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.agent:wiki_stats",
+      "name": "wiki_stats",
+      "category": "knowledge",
+      "description": "Wiki 统计信息",
+      "state": "PUBLISHED_METADATA",
+      "implementation": "audit_open_agent.community.knowledge.wiki_tools:wiki_stats_tool",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/app/gateway/routers/tools.dis.txt:314",
+      "additionalEvidence": "audit-open-agent-desktop/resources/config.template.yaml"
+    },
+    {
+      "id": "original.gis:upload_file",
+      "name": "upload_file",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:upload_file",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:144",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:list_layers",
+      "name": "list_layers",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:list_layers",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:155",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:get_layer_info",
+      "name": "get_layer_info",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:get_layer_info",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:164",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:delete_layer",
+      "name": "delete_layer",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:delete_layer",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:173",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:get_layer_summary",
+      "name": "get_layer_summary",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:get_layer_summary",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:182",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:query_features",
+      "name": "query_features",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:query_features",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:191",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:get_feature",
+      "name": "get_feature",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:get_feature",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:223",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:get_field_stats",
+      "name": "get_field_stats",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:get_field_stats",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:232",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:detect_crs",
+      "name": "detect_crs",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:detect_crs",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:241",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:transform_coords",
+      "name": "transform_coords",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:transform_coords",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:250",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:area_analysis",
+      "name": "area_analysis",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:area_analysis",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:267",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:buffer_analysis",
+      "name": "buffer_analysis",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:buffer_analysis",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:278",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:intersection_analysis",
+      "name": "intersection_analysis",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:intersection_analysis",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:289",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:spatial_join",
+      "name": "spatial_join",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:spatial_join",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:300",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:change_detection",
+      "name": "change_detection",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:change_detection",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:321",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:compliance_check",
+      "name": "compliance_check",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:compliance_check",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:330",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:export",
+      "name": "export",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:export",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:339",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:load_gpx",
+      "name": "load_gpx",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:load_gpx",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:350",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:analyze_trajectory",
+      "name": "analyze_trajectory",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:analyze_trajectory",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:361",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:get_trajectory_animation",
+      "name": "get_trajectory_animation",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:get_trajectory_animation",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:372",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.gis:load_csv_trajectory",
+      "name": "load_csv_trajectory",
+      "category": "gis-mcp",
+      "description": "GIS MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "audit_open_agent.gis.mcp_server:load_csv_trajectory",
+      "source": "outputs/audit-open-agent-0.9.8-beta-analysis/python/disassembly/audit_open_agent/gis/mcp_server.dis.txt:398",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_open",
+      "name": "superdoc_open",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254546",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_save",
+      "name": "superdoc_save",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254571",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_close",
+      "name": "superdoc_close",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254592",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_find",
+      "name": "superdoc_find",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254609",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_get_node",
+      "name": "superdoc_get_node",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254643",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_info",
+      "name": "superdoc_info",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254666",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_get_text",
+      "name": "superdoc_get_text",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254687",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_insert",
+      "name": "superdoc_insert",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254715",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_replace",
+      "name": "superdoc_replace",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254744",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_delete",
+      "name": "superdoc_delete",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254773",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_format",
+      "name": "superdoc_format",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254806",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_create",
+      "name": "superdoc_create",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254840",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_list_changes",
+      "name": "superdoc_list_changes",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254881",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_accept_change",
+      "name": "superdoc_accept_change",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254912",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_reject_change",
+      "name": "superdoc_reject_change",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254934",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_accept_all_changes",
+      "name": "superdoc_accept_all_changes",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254956",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_reject_all_changes",
+      "name": "superdoc_reject_all_changes",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:254977",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_add_comment",
+      "name": "superdoc_add_comment",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:255002",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_list_comments",
+      "name": "superdoc_list_comments",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:255029",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_reply_comment",
+      "name": "superdoc_reply_comment",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:255054",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_resolve_comment",
+      "name": "superdoc_resolve_comment",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:255080",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_insert_list",
+      "name": "superdoc_insert_list",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:255109",
+      "additionalEvidence": null
+    },
+    {
+      "id": "original.superdoc:superdoc_list_set_type",
+      "name": "superdoc_list_set_type",
+      "category": "superdoc-mcp",
+      "description": "SuperDoc MCP 工具注册",
+      "state": "BUNDLED_OPTIONAL",
+      "implementation": "resources/superdoc-mcp/dist/index.js",
+      "source": "audit-open-agent-desktop/resources/superdoc-mcp/dist/index.js:255140",
+      "additionalEvidence": null
+    },
+    {
+      "id": "local:reconcile",
+      "name": "reconcile",
+      "category": "audit",
+      "description": "银行流水核对",
+      "state": "LOCAL_CALLABLE",
+      "implementation": "cn.shenji.web.run.AuditToolRegistry",
+      "source": "shenji-web/src/main/java/cn/shenji/web/run/AuditToolRegistry.java",
+      "additionalEvidence": null
+    },
+    {
+      "id": "local:cost",
+      "name": "cost",
+      "category": "audit",
+      "description": "工程量价差复核",
+      "state": "LOCAL_CALLABLE",
+      "implementation": "cn.shenji.web.run.AuditToolRegistry",
+      "source": "shenji-web/src/main/java/cn/shenji/web/run/AuditToolRegistry.java",
+      "additionalEvidence": null
+    },
+    {
+      "id": "local:anomaly",
+      "name": "anomaly",
+      "category": "audit",
+      "description": "凭证重复疑点核查",
+      "state": "LOCAL_CALLABLE",
+      "implementation": "cn.shenji.web.run.AuditToolRegistry",
+      "source": "shenji-web/src/main/java/cn/shenji/web/run/AuditToolRegistry.java",
+      "additionalEvidence": null
+    }
+  ]
+}
