@@ -7,18 +7,18 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: npm ci --no-fund --no-audit
@@ -29,6 +29,15 @@ jobs:
         working-directory: frontend
       - run: python -m py_compile specialist-worker/worker.py examples/milvus_case.py scripts/smoke.py
       - run: docker compose -f docker/compose.yaml config -q
+      - name: Prepare Chinese PDF test font (Noto Sans SC, OFL)
+        run: |
+          $font = Join-Path $env:RUNNER_TEMP 'NotoSansSC.ttf'
+          $url = 'https://raw.githubusercontent.com/google/fonts/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf'
+          Invoke-WebRequest $url -OutFile $font -MaximumRetryCount 2
+          if ((Get-FileHash $font).Hash -ne 'A3041811A78C361B1DE50F953C805E0244951C21C5BD412F7232EF0D899AF0DA') {
+            throw 'Unexpected font checksum'
+          }
+          "SHENJI_PDF_FONT=$font" >> $env:GITHUB_ENV
       - name: Test and package with live STDIO tools
         run: |
           $env:AUDIT_TEST_NODE = (Get-Command node.exe).Source
